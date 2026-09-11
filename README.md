@@ -1,5 +1,8 @@
 # Lampzi — Free LaTeX Resume Templates & No-Code Builder
 
+**Lampzi is a free collection of ATS-friendly LaTeX resume templates and a no-code LaTeX resume builder designed to bypass automated screening filters.** Get the mathematical precision, flawless spacing, and publication-grade typography of LaTeX without writing a single line of code syntax or debugging Overleaf compilation scripts.
+
+
 <div align="center">
 
 ![Lampzi — LaTeX resume templates and no-code builder](./hero-section-lampzi.png)
