@@ -3,12 +3,64 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://lampzi.github.io/latex-resume-builder/</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://lampzi.github.io/latex-resume-builder/assets/home-screenshot.png</image:loc>
-      <image:title>Lampzi LaTeX resume builder — dashboard</image:title>
+      <image:loc>https://lampzi.github.io/latex-resume-builder/assets/og-latex-resume-builder.png</image:loc>
+      <image:title>Lampzi LaTeX resume builder: free, no code, 12 ATS-friendly templates</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lampzi.github.io/latex-resume-builder/assets/themes/jakes-resume-black.webp</image:loc>
+      <image:title>Jake&apos;s Resume LaTeX template built in the Lampzi resume builder</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lampzi.github.io/latex-resume-builder/assets/templates/jake-resume-latex-resume-template.webp</image:loc>
+      <image:title>Jake&apos;s Resume LaTeX resume template</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lampzi.github.io/latex-resume-builder/assets/templates/software-engineer-resume-latex-resume-template.webp</image:loc>
+      <image:title>Software Engineer Resume LaTeX resume template</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lampzi.github.io/latex-resume-builder/assets/templates/minimalist-resume-template-latex-resume-template.webp</image:loc>
+      <image:title>Minimalist Resume LaTeX resume template</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lampzi.github.io/latex-resume-builder/assets/templates/executive-resume-template-latex-resume-template.webp</image:loc>
+      <image:title>Executive Resume LaTeX resume template</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lampzi.github.io/latex-resume-builder/assets/templates/cv-developer-latex-resume-template.webp</image:loc>
+      <image:title>Developer CV LaTeX resume template</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lampzi.github.io/latex-resume-builder/assets/templates/student-resume-template-latex-resume-template.webp</image:loc>
+      <image:title>Student Resume LaTeX resume template</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lampzi.github.io/latex-resume-builder/assets/templates/elegant-resume-latex-resume-template.webp</image:loc>
+      <image:title>Elegant Resume LaTeX resume template</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lampzi.github.io/latex-resume-builder/assets/templates/harvard-resume-template-latex-resume-template.webp</image:loc>
+      <image:title>Harvard Resume LaTeX resume template</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lampzi.github.io/latex-resume-builder/assets/templates/academic-cv-template-latex-resume-template.webp</image:loc>
+      <image:title>Academic CV LaTeX resume template</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lampzi.github.io/latex-resume-builder/assets/templates/classic-cv-latex-resume-template.webp</image:loc>
+      <image:title>Classic CV LaTeX resume template</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lampzi.github.io/latex-resume-builder/assets/templates/awesome-cv-template-latex-resume-template.webp</image:loc>
+      <image:title>Awesome CV LaTeX resume template</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lampzi.github.io/latex-resume-builder/assets/templates/traditional-resume-template-latex-resume-template.webp</image:loc>
+      <image:title>Traditional Resume LaTeX resume template</image:title>
     </image:image>
   </url>
 </urlset>

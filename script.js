@@ -1,111 +1,90 @@
-document.addEventListener('DOMContentLoaded', () => {
-  initMobileMenu();
-  initFaqAccordion();
-  initSmoothScroll();
-});
-
-/**
- * Mobile Navigation Menu Toggle
- */
-function initMobileMenu() {
-  const menuBtn = document.getElementById('menu-btn');
-  const navMenu = document.getElementById('nav-menu');
-
-  if (!menuBtn || !navMenu) return;
-
-  menuBtn.addEventListener('click', () => {
-    const isOpen = navMenu.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    
-    // Toggle menu icon state
-    if (isOpen) {
-      menuBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>`;
-    } else {
-      menuBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>`;
-    }
+// Lampzi LaTeX Resume Builder page. Small progressive enhancements; the page works without them.
+(() => {
+  // Campaign tags on links to lampzi.com, added for visitors only, so the HTML (what search
+  // engines read) links to clean URLs. data-utm on a link names the place on the page.
+  document.querySelectorAll('a[href^="https://lampzi.com"]').forEach((a) => {
+    const url = new URL(a.href);
+    url.searchParams.set('utm_source', 'github-pages');
+    url.searchParams.set('utm_medium', 'latex-resume-builder');
+    url.searchParams.set('utm_campaign', a.dataset.utm || 'page');
+    a.href = url.toString();
   });
 
-  // Close menu when clicking a link
-  const navLinks = navMenu.querySelectorAll('a');
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      if (navMenu.classList.contains('open')) {
-        navMenu.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>`;
-      }
+  // Header: a hairline once the page scrolls
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Light/dark toggle. The inline script in <head> sets the starting theme; a click saves the
+  // visitor's choice. Until they choose, the page keeps following their system setting.
+  const root = document.documentElement;
+  const themeBtn = document.querySelector('.theme-toggle');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const applyTheme = (t) => {
+    root.dataset.theme = t;
+    themeMeta.content = t === 'dark' ? '#0e1311' : '#fbfbf8';
+    const label = t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    themeBtn.setAttribute('aria-label', label);
+    themeBtn.title = label;
+  };
+  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', () => {
+    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(t);
+    try { localStorage.setItem('theme', t); } catch (e) { /* private mode: the choice lasts for this page only */ }
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (err) { /* ignore */ }
+    if (!saved) applyTheme(e.matches ? 'dark' : 'light');
+  });
+
+  // Mobile menu
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('site-nav');
+  const setMenu = (open) => {
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+  // Hero: colour themes swap the preview (real Lampzi renders of the Jake's Resume template)
+  const preview = document.getElementById('theme-preview');
+  const swatches = [...document.querySelectorAll('.swatches [role="radio"]')];
+  const pick = (btn) => {
+    swatches.forEach((b) => b.setAttribute('aria-checked', String(b === btn)));
+    swatches.forEach((b) => (b.tabIndex = b === btn ? 0 : -1));
+    const src = `assets/themes/jakes-resume-${btn.dataset.theme}.webp`;
+    if (preview.getAttribute('src') === src) return;
+    preview.classList.add('swapping');
+    const next = new Image();
+    next.onload = () => { preview.src = src; preview.classList.remove('swapping'); };
+    next.src = src;
+  };
+  swatches.forEach((btn, i) => {
+    btn.tabIndex = i === 0 ? 0 : -1;
+    btn.addEventListener('click', () => pick(btn));
+    btn.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = swatches[(i + step + swatches.length) % swatches.length];
+      next.focus();
+      pick(next);
     });
   });
-}
 
-/**
- * FAQ Accordion Interactions
- */
-function initFaqAccordion() {
-  const faqItems = document.querySelectorAll('.faq-item');
+  // Templates: filter by category
+  const filters = [...document.querySelectorAll('.filter')];
+  const cards = [...document.querySelectorAll('.tpl')];
+  filters.forEach((f) => f.addEventListener('click', () => {
+    filters.forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
+    cards.forEach((c) => { c.hidden = f.dataset.filter !== 'all' && c.dataset.cat !== f.dataset.filter; });
+  }));
 
-  faqItems.forEach(item => {
-    const trigger = item.querySelector('.faq-trigger');
-    const answer = item.querySelector('.faq-answer');
-    const indicator = item.querySelector('.faq-icon-indicator');
-
-    if (!trigger || !answer) return;
-
-    trigger.addEventListener('click', () => {
-      const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
-      
-      // Close other open FAQ items first
-      faqItems.forEach(otherItem => {
-        if (otherItem !== item && otherItem.classList.contains('active')) {
-          otherItem.classList.remove('active');
-          const otherTrigger = otherItem.querySelector('.faq-trigger');
-          const otherAnswer = otherItem.querySelector('.faq-answer');
-          const otherIndicator = otherItem.querySelector('.faq-icon-indicator');
-          
-          if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
-          if (otherAnswer) otherAnswer.setAttribute('hidden', '');
-          if (otherIndicator) otherIndicator.textContent = '+';
-        }
-      });
-
-      // Toggle current item
-      item.classList.toggle('active', !isExpanded);
-      trigger.setAttribute('aria-expanded', !isExpanded ? 'true' : 'false');
-      
-      if (!isExpanded) {
-        answer.removeAttribute('hidden');
-        if (indicator) indicator.textContent = '−';
-      } else {
-        answer.setAttribute('hidden', '');
-        if (indicator) indicator.textContent = '+';
-      }
-    });
-  });
-}
-
-/**
- * Smooth scrolling for anchors
- */
-function initSmoothScroll() {
-  const links = document.querySelectorAll('a[href^="#"]');
-
-  links.forEach(link => {
-    link.addEventListener('click', (e) => {
-      const targetId = link.getAttribute('href');
-      if (targetId === '#') return;
-
-      const targetEl = document.querySelector(targetId);
-      if (targetEl) {
-        e.preventDefault();
-        const headerOffset = 80; // height of sticky navbar
-        const elementPosition = targetEl.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-      }
-    });
-  });
-}
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
